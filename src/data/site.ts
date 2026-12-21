@@ -8,10 +8,17 @@ export const SITE = {
   phone: '8667553809',
   phoneDisplay: '86675 53809',
   telHref: 'tel:8667553809',
+  // WhatsApp needs the international number: India country code 91 + the 10-digit mobile.
+  // Change this one value if the country code is different.
+  whatsappNumber: '918667553809',
+  whatsappMessage:
+    'Hi Currentcraft Electrical Services, I found your website and I’m interested in your electrical service. Could you please help me with my requirement?',
   email: 'currentcraft05@gmail.com',
   mailHref: 'mailto:currentcraft05@gmail.com',
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim() || '',
 } as const;
+
+export const WHATSAPP_HREF = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(SITE.whatsappMessage)}`;
 
 export const NAV = [
   { id: 'home', label: 'Home' },

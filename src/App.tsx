@@ -10,6 +10,7 @@ import { MobileBar } from './components/MobileBar';
 import { Ticker } from './components/Ticker';
 import { Process } from './components/Process';
 import { Services } from './components/Services';
+import { WhatsAppFloat } from './components/WhatsApp';
 import { WhyChoose } from './components/WhyChoose';
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
       </main>
       <Footer />
       <MobileBar />
+      <WhatsAppFloat />
     </>
   );
 }

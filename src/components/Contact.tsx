@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { SERVICES, SITE } from '../data/site';
+import { SERVICES, SITE, WHATSAPP_HREF } from '../data/site';
+import { WhatsAppIcon } from './WhatsApp';
 import { Icon } from './Icons';
 import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
@@ -96,7 +97,11 @@ export function Contact() {
             <h3>Talk to Currentcraft</h3>
             <a className="contact__row" href={SITE.telHref}>
               <span className="icon-chip icon-chip--orange"><Icon name="phone" size={24} /></span>
-              <span><small>Call or WhatsApp number</small><strong>{SITE.phone}</strong></span>
+              <span><small>Phone</small><strong>{SITE.phone}</strong></span>
+            </a>
+            <a className="contact__row" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+              <span className="icon-chip icon-chip--green"><WhatsAppIcon size={24} /></span>
+              <span><small>WhatsApp</small><strong>Chat with us now</strong></span>
             </a>
             <a className="contact__row" href={SITE.mailHref}>
               <span className="icon-chip icon-chip--blue"><Icon name="mail" size={24} /></span>
@@ -104,6 +109,7 @@ export function Contact() {
             </a>
             <div className="contact__btns">
               <a href={SITE.telHref} className="btn btn--primary btn--lg"><Icon name="phone" size={20} /> Call Now</a>
+              <a href={WHATSAPP_HREF} className="btn btn--wa btn--lg" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> WhatsApp</a>
               <a href={SITE.mailHref} className="btn btn--ghost btn--lg"><Icon name="mail" size={20} /> Email Us</a>
             </div>
             <p className="contact__script">{SITE.message}</p>
