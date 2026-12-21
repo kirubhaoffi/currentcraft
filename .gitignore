@@ -6,3 +6,9 @@ review
 # re-downloadable originals (see scripts/stock.mjs for Pexels IDs) and a duplicate of the ad
 _src/stock
 WhatsApp Image*.jpeg
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
