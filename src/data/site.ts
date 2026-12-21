@@ -18,7 +18,8 @@ export const SITE = {
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim() || '',
 } as const;
 
-export const WHATSAPP_HREF = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(SITE.whatsappMessage)}`;
+export const waLink = (text: string) => `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`;
+export const WHATSAPP_HREF = waLink(SITE.whatsappMessage);
 
 export const NAV = [
   { id: 'home', label: 'Home' },

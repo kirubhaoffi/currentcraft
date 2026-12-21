@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { SERVICES, SITE, WHATSAPP_HREF } from '../data/site';
+import { SERVICES, SITE, WHATSAPP_HREF, waLink } from '../data/site';
 import { WhatsAppIcon } from './WhatsApp';
 import { Icon } from './Icons';
 import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
 
-type Status = 'idle' | 'submitting' | 'success' | 'draft' | 'error';
+type Status = 'idle' | 'submitting' | 'success' | 'whatsapp' | 'error';
 type Errors = Partial<Record<'name' | 'phone' | 'service', string>>;
 
 const PHONE_RE = /^\+?[\d\s-]{8,16}$/;
@@ -16,6 +16,7 @@ export function Contact() {
   const [service, setService] = useState('');
   const form = useRef<HTMLFormElement>(null);
   const live = useRef<HTMLDivElement>(null);
+  const [waUrl, setWaUrl] = useState(WHATSAPP_HREF);
 
   useEffect(() => {
     const onSelect = (e: Event) => setService((e as CustomEvent<string>).detail);
@@ -78,10 +79,20 @@ export function Contact() {
       return;
     }
 
-    // No backend configured: open the visitor's email app with the enquiry pre-filled.
-    const body = `Name: ${name}\nPhone: ${phone}\nService required: ${svc}\n\n${message || '(No additional message)'}`;
-    window.location.href = `${SITE.mailHref}?subject=${encodeURIComponent(`Enquiry: ${svc}`)}&body=${encodeURIComponent(body)}`;
-    setStatus('draft');
+    // No backend needed: open WhatsApp with the enquiry already typed. The visitor presses Send there.
+    const text = [
+      'Hi Currentcraft Electrical Services, I would like a free quote.',
+      '',
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Service required: ${svc}`,
+      message ? `Message: ${message}` : '',
+    ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+    const url = waLink(text);
+    setWaUrl(url);
+    const win = window.open(url, '_blank', 'noopener');
+    if (!win) window.location.href = url; // pop-up blocked: navigate instead
+    setStatus('whatsapp');
   }
 
   const fieldErr = (k: keyof Errors) => (errors[k] ? <p className="field__err" id={`err-${k}`}>{errors[k]}</p> : null);
@@ -125,10 +136,10 @@ export function Contact() {
                   <Icon name="check" size={22} /> <div><strong>Thank you!</strong> Your enquiry has been sent. We’ll contact you shortly.</div>
                 </div>
               )}
-              {status === 'draft' && (
+              {status === 'whatsapp' && (
                 <div className="form-status form-status--info" role="status">
-                  <Icon name="mail" size={22} />
-                  <div><strong>Your email app should now be open</strong> with your enquiry ready. Press <em>Send</em> there to deliver it. Nothing has been sent yet — or simply call <a href={SITE.telHref}>{SITE.phone}</a>.</div>
+                  <WhatsAppIcon size={22} />
+                  <div><strong>WhatsApp should now be open</strong> with your enquiry typed in. Press <em>Send</em> there to deliver it — nothing is sent until you do. Didn’t open? <a href={waUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp again</a> or call <a href={SITE.telHref}>{SITE.phone}</a>.</div>
                 </div>
               )}
               {status === 'error' && (
@@ -165,10 +176,10 @@ export function Contact() {
               </div>
               <div className="hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
 
-              <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={status === 'submitting'}>
-                {status === 'submitting' ? (<><span className="spinner" aria-hidden="true" /> Sending…</>) : (<><Icon name="send" size={20} /> {SITE.formEndpoint ? 'Send Enquiry' : 'Prepare Email Enquiry'}</>)}
+              <button type="submit" className={`btn btn--lg btn--block ${SITE.formEndpoint ? 'btn--primary' : 'btn--wa'}`} disabled={status === 'submitting'}>
+                {status === 'submitting' ? (<><span className="spinner" aria-hidden="true" /> Sending…</>) : (SITE.formEndpoint ? <><Icon name="send" size={20} /> Send Enquiry</> : <><WhatsAppIcon size={22} /> Send on WhatsApp</>)}
               </button>
-              {!SITE.formEndpoint && <p className="form-note">This opens your email app with the details filled in. You can also just call us.</p>}
+              {!SITE.formEndpoint && <p className="form-note">This opens WhatsApp with your details typed in — just press Send. Or call us on {SITE.phoneDisplay}.</p>}
             </form>
           </Reveal>
         </div>
