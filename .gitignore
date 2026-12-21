@@ -1,0 +1,8 @@
+node_modules
+dist
+review
+.env
+.env.local
+# re-downloadable originals (see scripts/stock.mjs for Pexels IDs) and a duplicate of the ad
+_src/stock
+WhatsApp Image*.jpeg
